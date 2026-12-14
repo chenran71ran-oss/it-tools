@@ -42,7 +42,15 @@ function close() {
 
 const selectedOptionIndex = ref(0);
 
+watch(searchPrompt, () => {
+  selectedOptionIndex.value = 0;
+});
+
 function handleKeydown(event: KeyboardEvent) {
+  if (event.isComposing) {
+    return;
+  }
+
   const { key } = event;
   const isEnterPressed = key === 'Enter';
   const isArrowUpOrDown = ['ArrowUp', 'ArrowDown'].includes(key);
@@ -64,7 +72,9 @@ function handleKeydown(event: KeyboardEvent) {
       .nth(selectedOptionIndex.value)
       .value();
 
-    activateOption(option);
+    if (option) {
+      activateOption(option);
+    }
   }
 }
 
@@ -125,7 +135,11 @@ function activateOption(option: PaletteOption) {
     </c-button>
 
     <c-modal v-model:open="isModalOpen" class="palette-modal" shadow-xl important:max-w-650px important:pa-12px @keydown="handleKeydown">
-      <c-input-text ref="inputRef" v-model:value="searchPrompt" raw-text placeholder="Type to search a tool or a command..." autofocus clearable />
+      <c-input-text ref="inputRef" v-model:value="searchPrompt" raw-text :placeholder="$t('search.placeholder')" autofocus clearable />
+
+      <div v-if="searchPrompt && _.isEmpty(filteredSearchResult)" p-3 op-60>
+        {{ $t('search.noResults') }}
+      </div>
 
       <div v-for="(options, category) in filteredSearchResult" :key="category">
         <div ml-3 mt-3 text-sm font-bold text-primary op-60>

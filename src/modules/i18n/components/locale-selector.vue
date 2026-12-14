@@ -10,7 +10,7 @@ const localesLong: Record<string, string> = {
   pt: 'Português',
   ru: 'Русский',
   uk: 'Українська',
-  zh: '中文',
+  zh: '简体中文',
   vi: 'Tiếng Việt',
 };
 
@@ -26,7 +26,7 @@ const localeOptions = computed(() =>
   <c-select
     v-model:value="locale"
     :options="localeOptions"
-    placeholder="Select a language"
-    w-100px
+    :placeholder="$t('common.selectLanguage')"
+    w-116px
   />
 </template>

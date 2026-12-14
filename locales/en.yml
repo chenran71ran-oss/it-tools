@@ -1,4 +1,5 @@
 home:
+  pageTitle: IT Tools - Handy online tools for developers
   categories:
     newestTools: Newest tools
     favoriteTools: 'Your favorite tools'
@@ -37,7 +38,7 @@ about:
 
     ## Technologies
 
-    IT Tools is made in Vue.js (Vue 3) with the the Naive UI component library and is hosted and continuously deployed by Vercel. Third-party open-source libraries are used in some tools, you may find the complete list in the [package.json](https://github.com/CorentinTh/it-tools/blob/main/package.json) file of the repository.
+    IT Tools is made in Vue.js (Vue 3) with the Naive UI component library and this [localized version](https://github.com/chenran71ran-oss/it-tools) is hosted on Cloudflare Pages. Third-party open-source libraries are used in some tools, you may find the complete list in the [package.json](https://github.com/CorentinTh/it-tools/blob/main/package.json) file of the repository.
 
     ## Found a bug? A tool is missing?
 
@@ -55,7 +56,40 @@ favoriteButton:
   add: 'Add to favorites'
 toolCard:
   new: New
+common:
+  selectLanguage: "Select a language"
+  select: "Select an option"
+  copy: "Copy"
+  copyToClipboard: "Copy to clipboard"
+  copied: "Copied to the clipboard"
+  refresh: "Refresh"
+  dropFiles: "Drag and drop files here, or click to select files"
+  or: "or"
+  browse: "Browse files"
+  sortKeys: "Sort keys"
+  indent: "Indent size"
+  collapse: "Collapse content"
+  invalid: "Invalid {format}"
+  input: "Your {format}"
+  paste: "Paste your {format} here..."
+  converted: "Converted {format}"
+  formatted: "Formatted {format}"
+  minified: "Minified {format}"
 search:
+  placeholder: "Type to search a tool or a command..."
+  noResults: "No results found"
+  tools: "Tools"
+  actions: "Actions"
+  external: "External"
+  pages: "Pages"
+  random: "Random tool"
+  randomDescription: "Get a random tool from the list."
+  toggle: "Toggle dark mode"
+  toggleDescription: "Toggle dark mode on or off."
+  source: "View the source code of it-tools on Github."
+  report: "Report a bug or an issue"
+  reportDescription: "Report a bug or an issue to help improve it-tools."
+  about: "Learn more about IT-Tools."
   label: Search
 tools:
   categories:
@@ -178,6 +212,15 @@ tools:
     description: Generate a BIP39 passphrase from an existing or random mnemonic, or get the mnemonic from the passphrase.
 
   base64-file-converter:
+    decode: "Base64 to file"
+    filename: "File Name"
+    filenameHint: "Download filename"
+    extension: "Extension"
+    inputHint: "Put your base64 file string here..."
+    preview: "Preview image"
+    download: "Download file"
+    encode: "File to base64"
+    outputHint: "File in base64 will be here"
     title: Base64 file converter
     description: Convert a string, file, or image into its base64 representation.
 
@@ -186,6 +229,20 @@ tools:
     description: This tool can process column-based data and apply various changes (transpose, add prefix and suffix, reverse list, sort list, lowercase values, truncate values) to each row.
 
   base64-string-converter:
+    encode: "String to base64"
+    safeEncode: "Encode URL safe"
+    source: "String to encode"
+    sourceHint: "Put your string here..."
+    encoded: "Base64 of string"
+    encodedHint: "The base64 encoding of your string will be here"
+    copyEncoded: "Copy base64"
+    decode: "Base64 to string"
+    safeDecode: "Decode URL safe"
+    decodeSource: "Base64 string to decode"
+    decodeHint: "Your base64 string..."
+    decoded: "Decoded string"
+    decodedHint: "The decoded string will be here"
+    copyDecoded: "Copy decoded string"
     title: Base64 string encoder/decoder
     description: Simply encode and decode strings into their base64 representation.
 
@@ -250,6 +307,16 @@ tools:
     description: Lorem ipsum is a placeholder text commonly used to demonstrate the visual form of a document or a typeface without relying on meaningful content
 
   qrcode-generator:
+    input: "Text:"
+    placeholder: "Your link or text..."
+    foreground: "Foreground color:"
+    background: "Background color:"
+    errorLevel: "Error resistance:"
+    download: "Download qr-code"
+    low: "Low"
+    medium: "Medium"
+    quartile: "Quartile"
+    high: "High"
     title: QR Code generator
     description: Generate and download a QR code for a URL (or just plain text), and customize the background and foreground colors.
 
@@ -314,6 +381,13 @@ tools:
     description: Generate your own local, non-routable IP addresses for your network according to RFC4193.
 
   hash-text:
+    placeholder: "Your string to hash..."
+    input: "Your text to hash:"
+    encoding: "Digest encoding"
+    binary: "Binary (base 2)"
+    hex: "Hexadecimal (base 16)"
+    base64: "Base64 (base 64)"
+    safe: "Base64url (base 64 with url safe chars)"
     title: Hash text
     description: 'Hash a text string using the function you need : MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 or RIPEMD160'
 
@@ -350,6 +424,12 @@ tools:
     description: Simply convert YAML to JSON with this online live converter.
 
   uuid-generator:
+    version: "UUID version"
+    quantity: "Quantity"
+    count: "UUID quantity"
+    namespace: "Namespace"
+    name: "Name"
+    output: "Your uuids"
     title: UUIDs generator
     description: A Universally Unique Identifier (UUID) is a 128-bit number used to identify information in computer systems. The number of possible UUIDs is 16^32, which is 2^128 or about 3.4x10^38 (which is a lot!).
 
@@ -358,6 +438,11 @@ tools:
     description: Convert an IP address into decimal, binary, hexadecimal, or even an IPv6 representation of it.
 
   text-statistics:
+    placeholder: "Your text..."
+    characters: "Character count"
+    words: "Word count"
+    lines: "Line count"
+    bytes: "Byte size"
     title: Text statistics
     description: Get information about a text, the number of characters, the number of words, its size in bytes, ...
 
@@ -386,6 +471,17 @@ tools:
     description: Generate and validate time-based OTP (one time password) for multi-factor authentication.
 
   url-encoder:
+    encode: "Encode"
+    source: "Your string :"
+    encodeHint: "The string to encode"
+    encoded: "Your string encoded :"
+    encodedHint: "Your string encoded"
+    decode: "Decode"
+    decodeSource: "Your encoded string :"
+    decodeHint: "The string to decode"
+    decoded: "Your string decoded :"
+    decodedHint: "Your string decoded"
+    invalid: "Impossible to parse this string"
     title: Encode/decode URL-formatted strings
     description: Encode text to URL-encoded format (also known as "percent-encoded"), or decode from it.
 

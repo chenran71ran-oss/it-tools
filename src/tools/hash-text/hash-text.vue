@@ -37,29 +37,29 @@ const hashText = (algo: AlgoNames, value: string) => formatWithEncoding(algos[al
 <template>
   <div>
     <c-card>
-      <c-input-text v-model:value="clearText" multiline raw-text placeholder="Your string to hash..." rows="3" autosize autofocus label="Your text to hash:" />
+      <c-input-text v-model:value="clearText" multiline raw-text :placeholder="$t('tools.hash-text.placeholder')" rows="3" autosize autofocus :label="$t('tools.hash-text.input')" />
 
       <n-divider />
 
       <c-select
         v-model:value="encoding"
         mb-4
-        label="Digest encoding"
+        :label="$t('tools.hash-text.encoding')"
         :options="[
           {
-            label: 'Binary (base 2)',
+            label: $t('tools.hash-text.binary'),
             value: 'Bin',
           },
           {
-            label: 'Hexadecimal (base 16)',
+            label: $t('tools.hash-text.hex'),
             value: 'Hex',
           },
           {
-            label: 'Base64 (base 64)',
+            label: $t('tools.hash-text.base64'),
             value: 'Base64',
           },
           {
-            label: 'Base64url (base 64 with url safe chars)',
+            label: $t('tools.hash-text.safe'),
             value: 'Base64url',
           },
         ]"

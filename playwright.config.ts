@@ -30,6 +30,10 @@ export default defineConfig({
 
     testIdAttribute: 'data-test-id',
     locale: 'en-GB',
+    storageState: {
+      cookies: [],
+      origins: [{ origin: new URL(baseUrl).origin, localStorage: [{ name: 'locale', value: 'en' }] }],
+    },
     timezoneId: 'Europe/Paris',
   },
 

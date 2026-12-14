@@ -10,8 +10,8 @@ import { config } from '@/config';
 
 const toolStore = useToolStore();
 
-useHead({ title: 'IT Tools - Handy online tools for developers' });
 const { t } = useI18n();
+useHead(computed(() => ({ title: t('home.pageTitle') })));
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
 

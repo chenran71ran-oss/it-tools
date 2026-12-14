@@ -58,9 +58,9 @@ export default defineConfig({
       strategies: 'generateSW',
       manifest: {
         name: 'IT Tools',
-        description: 'Aggregated set of useful tools for developers.',
+        description: '开发者在线工具箱',
         display: 'standalone',
-        lang: 'fr-FR',
+        lang: 'zh-CN',
         start_url: `${baseUrl}?utm_source=pwa&utm_medium=pwa`,
         orientation: 'any',
         theme_color: '#18a058',

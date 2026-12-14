@@ -4,6 +4,7 @@ import { parse as parseYaml } from 'yaml';
 import { withDefaultOnError } from '../../utils/defaults';
 import type { UseValidationRule } from '@/composable/validation';
 
+const { t } = useI18n();
 const convertYamlToToml = (value: string) => [stringifyToml(parseYaml(value))].flat().join('\n').trim();
 
 const transformer = (value: string) => value.trim() === '' ? '' : withDefaultOnError(() => convertYamlToToml(value), '');
@@ -11,16 +12,16 @@ const transformer = (value: string) => value.trim() === '' ? '' : withDefaultOnE
 const rules: UseValidationRule<string>[] = [
   {
     validator: (v: string) => v === '' || parseYaml(v),
-    message: 'Provided JSON is not valid.',
+    get message() { return t('common.invalid', { format: 'YAML' }) },
   },
 ];
 </script>
 
 <template>
   <format-transformer
-    input-label="Your YAML"
-    input-placeholder="Paste your YAML here..."
-    output-label="TOML from your YAML"
+    :input-label="t('common.input', { format: 'YAML' })"
+    :input-placeholder="t('common.paste', { format: 'YAML' })"
+    :output-label="t('common.converted', { format: 'TOML' })"
     output-language="toml"
     :input-validation-rules="rules"
     :transformer="transformer"

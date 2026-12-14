@@ -5,21 +5,22 @@ import { withDefaultOnError } from '../../utils/defaults';
 import { isValidToml } from '../toml-to-json/toml.services';
 import type { UseValidationRule } from '@/composable/validation';
 
+const { t } = useI18n();
 const transformer = (value: string) => value.trim() === '' ? '' : withDefaultOnError(() => stringifyToYaml(parseToml(value)), '');
 
 const rules: UseValidationRule<string>[] = [
   {
     validator: isValidToml,
-    message: 'Provided TOML is not valid.',
+    get message() { return t('common.invalid', { format: 'TOML' }) },
   },
 ];
 </script>
 
 <template>
   <format-transformer
-    input-label="Your TOML"
-    input-placeholder="Paste your TOML here..."
-    output-label="YAML from your TOML"
+    :input-label="t('common.input', { format: 'TOML' })"
+    :input-placeholder="t('common.paste', { format: 'TOML' })"
+    :output-label="t('common.converted', { format: 'YAML' })"
     output-language="yaml"
     :input-validation-rules="rules"
     :transformer="transformer"

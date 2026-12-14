@@ -65,8 +65,8 @@ onClickOutside(elementRef, close);
 whenever(keys.escape, close);
 
 watch(
-  value,
-  (newValue) => {
+  [value, options],
+  ([newValue]) => {
     const option = options.value.find((option: CSelectOption<T>) => option.value === newValue);
     if (option) {
       selectedOption.value = option;
@@ -76,7 +76,7 @@ watch(
 
 const { searchResult: filteredOptions } = useFuzzySearch<CSelectOption<T>>({
   search: searchQuery,
-  data: options.value,
+  data: options,
   options: {
     keys: ['label'],
     shouldSort: false,
@@ -151,12 +151,12 @@ function onSearchInput() {
       >
         <div flex-1 truncate>
           <slot name="displayed-value">
-            <input v-if="searchable && isOpen" ref="searchInputRef" v-model="searchQuery" type="text" placeholder="Search..." class="search-input" w-full lh-normal color-current @input="onSearchInput">
+            <input v-if="searchable && isOpen" ref="searchInputRef" v-model="searchQuery" type="text" :placeholder="$t('search.label')" class="search-input" w-full lh-normal color-current @input="onSearchInput">
             <span v-else-if="selectedOption" lh-normal>
               {{ selectedOption.label }}
             </span>
             <span v-else class="placeholder" lh-normal>
-              {{ placeholder ?? 'Select an option' }}
+              {{ placeholder ?? $t('common.select') }}
             </span>
           </slot>
         </div>
@@ -169,7 +169,7 @@ function onSearchInput() {
           <template v-if="!filteredOptions.length">
             <slot name="empty">
               <div px-4 py-1 opacity-70>
-                No results found
+                {{ $t('search.noResults') }}
               </div>
             </slot>
           </template>

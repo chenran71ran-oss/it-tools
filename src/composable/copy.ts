@@ -3,13 +3,14 @@ import { useClipboard } from '@vueuse/core';
 import { useMessage } from 'naive-ui';
 import type { MaybeRefOrGetter } from 'vue';
 
-export function useCopy({ source, text = 'Copied to the clipboard', createToast = true }: { source?: MaybeRefOrGetter<string>; text?: string; createToast?: boolean } = {}) {
+export function useCopy({ source, text, createToast = true }: { source?: MaybeRefOrGetter<string>; text?: string; createToast?: boolean } = {}) {
   const { copy, copied, ...rest } = useClipboard({
     source,
     legacy: true,
   });
 
   const message = useMessage();
+  const { t } = useI18n();
 
   return {
     ...rest,
@@ -23,7 +24,7 @@ export function useCopy({ source, text = 'Copied to the clipboard', createToast 
       }
 
       if (createToast) {
-        message.success(notificationMessage ?? text);
+        message.success(notificationMessage ?? text ?? t('common.copied'));
       }
     },
   };
